@@ -11,6 +11,7 @@
     "dock": "right",
   },
   "agent": {
+    "sidebar_side": "right",
     "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
@@ -88,6 +89,7 @@
   "outline_panel": {
     "dock": "right",
   },
+  // "bottom_dock_layout": "right_aligned",
   "file_finder": {
     "modal_max_width": "large",
   },
@@ -133,6 +135,13 @@
     },
   },
   "auto_update": false,
+  "auto_install_extensions": {
+    "html": true,
+    "dockerfile": true,
+    "docker-compose": false,
+    "catppuccin": true,
+    "charmed-icons": true,
+  },
   "restore_on_startup": "launchpad",
   "session": {
     "trust_all_worktrees": true,

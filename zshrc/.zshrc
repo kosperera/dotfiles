@@ -8,6 +8,7 @@ fi
 # Brew shell completion setup
 # see https://github.com/Homebrew/brew/blob/master/docs/Shell-Completion.md#configuring-completions-in-zsh
 eval "$(/opt/homebrew/bin/brew shellenv)"
+export HOMEBREW_NO_ENV_HINTS=1
 # if type brew &>/dev/null; then
 #   # HOMEBREW_PREFIX="$(brew --prefix)"
 #   FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:${FPATH}"

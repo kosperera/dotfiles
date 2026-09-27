@@ -78,7 +78,8 @@
   "git_panel": {
     "dock": "right",
     "tree_view": true,
-    "sort_by_path": true,
+    "file_icons": true,
+    "show_count_badge": true,
   },
   "diff_view_style": "unified",
   "git": {
@@ -89,7 +90,6 @@
   "outline_panel": {
     "dock": "right",
   },
-  // "bottom_dock_layout": "right_aligned",
   "file_finder": {
     "modal_max_width": "large",
   },
@@ -109,7 +109,6 @@
   "languages": {
     "Markdown": {
       "soft_wrap": "editor_width",
-      // "preferred_line_length": 80,
       "extend_list_on_newline": true,
       "indent_list_on_tab": true,
       "language_servers": ["marksman"],

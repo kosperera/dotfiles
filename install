@@ -58,7 +58,7 @@ brew install stow
 mv ~/.zshrc ~/.zshrc.bak
 mv ~/.gitconfig ~/.gitconfig.bak
 
-stow az git gh ssh zed zshrc
+stow az git ssh claude zed zshrc
 
 # Symlink dotfiles into HOME
 # Symlink instead of replacing.

@@ -27,7 +27,7 @@ brew install httpie
 # Uncomment if not installed via xcode.
 # brew install git
 
-brew install azure-cli
+brew install --cask azure-cli
 brew install awscli
 brew install opentofu
 

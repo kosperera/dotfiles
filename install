@@ -15,9 +15,8 @@ brew doctor
 # Update recipes and formulae.
 brew update && brew upgrade
 
-# Nerd Fonts for the Terminal and the Editors.
-# Once installed, you can select them in the Terminal preferences.
-brew search '/font-jetbrains.*-nerd-font/' | awk '{ print $1 }' | xargs brew install
+# Fonts for the Terminal and the Editors.
+brew search '/font-(bricolage-grotesque|jetbrains.*-nerd-font)/' | awk '{ print $1 }' | xargs brew install --cask
 
 brew install fzf
 brew install zoxide
@@ -32,7 +31,8 @@ brew install awscli
 brew install opentofu
 
 brew install container
-brew install --cask docker-desktop
+brew install docker docker-compose docker-buildx
+brew install colima
 
 # For localstack, use any of these docker images
 # from https://hub.docker.com/u/localstack
@@ -42,7 +42,8 @@ brew install --cask docker-desktop
 brew install --cask zed
 brew install --cask visual-studio-code
 brew install --cask typora@dev
-
+brew install --cask drawio
+brew install --cask google-gemini
 brew install --cask claude-code
 brew install --cask claude
 # Disable auto-update claude app.
@@ -58,7 +59,7 @@ brew install stow
 mv ~/.zshrc ~/.zshrc.bak
 mv ~/.gitconfig ~/.gitconfig.bak
 
-stow az git ssh claude zed zshrc
+stow -v az git ssh docker colima claude zed zshrc
 
 # Symlink dotfiles into HOME
 # Symlink instead of replacing.
@@ -66,6 +67,7 @@ stow az git ssh claude zed zshrc
 # E.g. ln -sf ~/.dotfiles/.docker-compose ~/.docker-compose
 
 # FIXME: Gitignore is special for some reason.
-ln -sf $(pwd)/git/.gitignore ~/.gitignore
+# ln -sf $(pwd)/git/.gitignore ~/.gitignore
+
 # FIXME: VS Code is special for having global settings somewhere else.
 ln -sf $(pwd)/.vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json

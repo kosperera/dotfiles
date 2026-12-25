@@ -33,28 +33,69 @@ brew install opentofu
 brew install container
 brew install docker docker-compose docker-buildx
 brew install colima
+# Start colima automatically
+brew services start colima
 
 # For localstack, use any of these docker images
 # from https://hub.docker.com/u/localstack
 # See https://docs.localstack.cloud/aws/getting-started/installation/#docker-compose
 
 # Install some editors.
-brew install --cask zed
 brew install --cask visual-studio-code
 brew install --cask typora@dev
 brew install --cask drawio
-brew install --cask google-gemini
-brew install --cask claude-code
-brew install --cask claude
-# Disable auto-update claude app.
-defaults write com.anthropic.claudefordesktop disableAutoUpdates -bool true
+
+brew install --cask antigravity-cli
+brew install --cask claude-code@latest
+
+brew install --cask rex-app
+# Rex: Homebrew handles updates, so turn off Sparkle's own checks.
+defaults write com.superlogical.rex SUEnableAutomaticChecks -bool false
+defaults write com.superlogical.rex SUAutomaticallyUpdate -bool false
+defaults write com.superlogical.rex SUHasLaunchedBefore -bool true
+# Rex: first run, shortcut prompts, and workspace settings.
+defaults write com.superlogical.rex Onboarding.firstRun -string done
+defaults write com.superlogical.rex Shortcuts.newSessionSwapPrompt -string asked
+defaults write com.superlogical.rex Shortcuts.tabMoveArrowsPrompt -string asked
+# defaults write com.superlogical.rex Workspace.activityGrouping -string priority
+# defaults write com.superlogical.rex Workspace.activityGroupingResetToPriority -bool true
+defaults write com.superlogical.rex Workspace.animationStyle -string off
+# defaults write com.superlogical.rex Workspace.interfaceStyle -string blendTheme
+# defaults write com.superlogical.rex Workspace.lightThemeID -string merino-light
+# defaults write com.superlogical.rex Workspace.darkThemeID -string "custom-2DB90E3F-66FB-4322-9D96-27E260ABD56B"
+defaults write com.superlogical.rex Workspace.launchKeyboardLayoutID -string com.apple.keylayout.US
+# defaults write com.superlogical.rex Workspace.paneHeaderVisibility -string onHover
+# defaults write com.superlogical.rex Workspace.showsPaneHeaders -bool false
+# defaults write com.superlogical.rex Workspace.toolbarBehavior -string onHover
+defaults write com.superlogical.rex Workspace.tabIconTintMode -string off
+# defaults write com.superlogical.rex Workspace.quickTerminalHidesDuringScreenSharing -bool true
+# defaults write com.superlogical.rex Workspace.quickTerminalToolbarBehavior -string onHover
+# Rex: terminal settings.
+defaults write com.superlogical.rex Workspace.terminalCopyOnSelect -bool true
+defaults write com.superlogical.rex Workspace.terminalSelectionRoundedCorners -bool true
+defaults write com.superlogical.rex Workspace.terminalFontSmoothing -bool true
+defaults write com.superlogical.rex Workspace.terminalFontName -string "JetBrainsMonoNL Nerd Font Mono"
+defaults write com.superlogical.rex Workspace.terminalFontPointSize -int 14
+defaults write com.superlogical.rex Workspace.terminalFallbackFontNames -array Menlo
+# Rex: custom theme, read from the stowed file (hex-encoded for defaults).
+# defaults write com.superlogical.rex Workspace.customThemes -data "$(xxd -p "$HOME/.config/rex/custom-themes.json" | tr -d '\n')"
+# Rex: server and sync.
+defaults write com.superlogical.rex rex.developer-mode-enabled -bool false
+defaults write com.superlogical.rex rex.server.automatic-restart-enabled -bool true
+defaults write com.superlogical.rex rex.server.block-plugin-reload-enabled -bool false
+defaults write com.superlogical.rex rex.server.run-mode -string bundled
+defaults write com.superlogical.rex rex.server.web-client-origin-patterns -array "https://rex.superlogical.com"
+defaults write com.superlogical.rex rex.sync.hosts-migrated.v1 -bool true
+#
+# rex skill setup
+
+# Use stow to manage symlinks.
+brew install stow
 
 # Uninstalls unnecessary formulae.
 brew autoremove
 brew cleanup
 
-# Use stow to manage symlinks.
-brew install stow
 # Backup existing files.
 mv ~/.zshrc ~/.zshrc.bak
 mv ~/.gitconfig ~/.gitconfig.bak

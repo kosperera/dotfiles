@@ -6,11 +6,6 @@ alias tfh='tf -h'
 alias tfaa='tfa -auto-approve'
 alias tfda='tfd -auto-approve'
 alias tfada='tfa -destroy -auto-approve'
-# yolo: Upgrade every-fuckin-thing!
-alias -g yolo='zinit self-update && zinit update --parallel && \
-               brew update && brew upgrade --greedy && \
-               brew autoremove && brew cleanup && \
-               brew doctor'
 
 # Set standard shortcuts
 alias -g cd..='cd ..'
@@ -98,6 +93,30 @@ ii() {
     echo
 }
 
+# yolo: Upgrade every-fuckin-thing!
+yolo() {
+  # alias -g yolo='zinit self-update && zinit update --parallel && \
+  #                colima stop && \
+  #                brew update && brew upgrade --greedy-auto-updates && \
+  #                brew autoremove && brew cleanup && \
+  #                brew doctor && \
+  #                colima start'
+  zinit self-update
+  zinit update --parallel
+
+  brew services stop colima
+
+  brew update
+  brew upgrade --greedy-auto-updates
+
+  brew autoremove
+  brew cleanup
+
+  brew doctor
+
+  brew services start colima
+}
+
 # serve: run a dead simple web server
 # E.g. serve 4049
 serve() {
@@ -107,7 +126,7 @@ serve() {
 
 # AWS profile selection
 # `aws` aliases managed by https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/aws#plugin-commands
-function awsenv() {
+awsenv() {
   if [[ "$1" == "config" ]]; then
     # awsenv config
     aws configure sso
@@ -125,7 +144,7 @@ function awsenv() {
   fi
 }
 
-# function azenv() {
+# azenv() {
 #   if [[ "$1" == "config" ]]; then
 #     # azenv config
 #     az ad sp create-for-rbac \
